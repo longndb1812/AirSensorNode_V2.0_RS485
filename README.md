@@ -47,6 +47,7 @@ Xem chương trình mẫu tại: [ExampleCodeForESP32/ASN_V2.ino](ExampleCodeFor
 ## Đấu nối kiểu daisy-chain
 
 ![Sơ đồ đấu nối Daisy-Chain RS485](docs/daisy-chain-wiring.png)
+Lưu ý: Đầu và cuối bus phải có trở 120Ω
 
 ## Một số lưu ý
 
