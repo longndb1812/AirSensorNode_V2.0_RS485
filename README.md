@@ -1,8 +1,15 @@
 # AirSensorNode V2.0 — Cảm biến không khí RS485 / Modbus RTU
 
-![AirSensorNode V2.0](docs/sensor-overview.png)
-
-Cảm biến không khí 5 thông số: **Nhiệt độ, Độ ẩm, Ánh sáng, CO₂, Áp suất**. Hỗ trợ giao tiếp **RS485 (Modbus RTU)**, đấu nối **daisy-chain** (nối tiếp bus) và cấu hình nhanh firmware bằng phần mềm.
+<table>
+  <tr>
+    <td width="320" valign="top">
+      <img src="docs/sensor-overview.png" width="300" alt="AirSensorNode V2.0" />
+    </td>
+    <td valign="top">
+      <p>Cảm biến không khí 5 thông số: <strong>Nhiệt độ, Độ ẩm, Ánh sáng, CO₂, Áp suất</strong>. Hỗ trợ giao tiếp <strong>RS485 (Modbus RTU)</strong>, đấu nối <strong>daisy-chain</strong> (nối tiếp bus) và cấu hình nhanh firmware bằng phần mềm.</p>
+    </td>
+  </tr>
+</table>
 
 ## Thông số kỹ thuật
 
