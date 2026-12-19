@@ -29,8 +29,7 @@
 
 Tiện ích đóng gói dạng file `.exe` dùng để xem nhanh thông số cảm biến, kiểm tra trạng thái online/offline trên bus, xem và đổi **Slave ID** nhanh (hỗ trợ cả địa chỉ dò `0xF8` khi bus chỉ có 1 mạch).
 
-- Xem & tải tool tại: [Tools](Tools) *(nếu `Tools` trên repo hiện là file placeholder, hãy chuyển thành thư mục `Tools/` chứa bản `.exe` hoặc trỏ tới GitHub Releases)*
-
+- Xem & tải tool tại: [Tools](Tools) 
 ## Đọc cảm biến bằng Gateway & giải thích mã hex
 
 Gateway / Master gửi khung **Modbus RTU** (kèm 2 byte CRC16 ở cuối frame) tới địa chỉ Slave trên bus RS485:
