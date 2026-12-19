@@ -6,7 +6,7 @@
       <img src="docs/sensor-overview.png" width="300" alt="AirSensorNode V2.0" />
     </td>
     <td valign="top">
-      <p>Cảm biến không khí 5 thông số: <strong>Nhiệt độ, Độ ẩm, Ánh sáng, CO₂, Áp suất</strong>. Hỗ trợ giao tiếp <strong>RS485 (Modbus RTU)</strong>, đấu nối <strong>daisy-chain</strong> (nối tiếp bus) và cấu hình nhanh Slave ID bằng phần mềm.</p>
+      <p>Cảm biến không khí 5 thông số: <strong>Nhiệt độ, Độ ẩm, Ánh sáng, CO₂, Áp suất</strong>. Hỗ trợ giao tiếp <strong>RS485 (Modbus RTU)</strong>, đấu nối <strong>daisy-chain</strong> và cấu hình nhanh Slave ID bằng phần mềm.</p>
     </td>
   </tr>
 </table>
@@ -47,9 +47,6 @@ Xem chương trình mẫu tại: [ExampleCodeForESP32/ASN_V2.ino](ExampleCodeFor
 ## Đấu nối kiểu daisy-chain
 
 ![Sơ đồ đấu nối Daisy-Chain RS485](docs/daisy-chain-wiring.png)
-
-- Nối song song **A ↔ A**, **B ↔ B** giữa các node trên cùng một tuyến cáp xoắn đôi RS485; cấp nguồn `6–20 VDC` và `GND` đủ sụt áp cho toàn tuyến.
-- Tránh rẽ nhánh dài hình sao (star topology) để hạn chế phản xạ tín hiệu.
 
 ## Một số lưu ý
 
