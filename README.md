@@ -19,7 +19,7 @@
 | Dòng đỉnh (peak) | `xx A` *(điền thông số đo thực tế)* |
 | Dòng hoạt động bình thường | Xem theo trạng thái đo / cảm biến *(điền thông số thực tế)* |
 | Chuẩn giao tiếp | RS485 — Modbus RTU (8N1) |
-| Baudrate mặc định | `9600 bps` *(kiểm tra/đổi theo cấu hình board)* |
+| Baudrate mặc định | `9600 bps`  |
 | Slave ID mặc định | `1` *(dải hợp lệ `1–247`)* |
 | Cảm biến & thanh ghi | BH1750 (Lux), BMP280 (Áp suất, Nhiệt độ), SCD4x (CO₂, Nhiệt độ, Độ ẩm), SHT4x (Nhiệt độ, Độ ẩm) |
 
