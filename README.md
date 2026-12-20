@@ -54,7 +54,7 @@ Thanh ghi dữ liệu (đọc bằng `0x04`)
 | 6 | Nhiệt độ | SHT4x | **int16** | raw ÷ 100 | °C | `0x8000` |
 | 7 | Độ ẩm | SHT4x | uint16 | raw ÷ 100 | %RH | `0xFFFF` |
 
-**Nên lấy giá trị nào:** ánh sáng từ BH1750, áp suất từ BMP280, CO₂ từ SCD4x, **nhiệt độ và độ ẩm từ SHT4x** (thanh ghi 6, 7). Nhiệt độ BMP280 và SCD4x chỉ dùng khi board không hàn SHT4x và không cần giá trị nhiệt độ độ ẩm chuẩn xác cao.
+**Ưu tiên lấy giá trị:** ánh sáng từ BH1750, áp suất từ BMP280, CO₂ từ SCD4x, **nhiệt độ và độ ẩm từ SHT4x** (thanh ghi 6, 7). Nhiệt độ BMP280 và SCD4x chỉ dùng khi board không hàn SHT4x và không cần giá trị nhiệt độ độ ẩm chuẩn xác cao.
 
 Đọc dữ liệu
 
