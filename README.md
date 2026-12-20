@@ -15,7 +15,7 @@
 
 | Hạng mục | Giá trị / Cấu hình |
 | :--- | :--- |
-| Điện áp cấp | `6–20 VDC` |
+| Điện áp cấp | `6–26 VDC` |
 | Dòng đỉnh (peak) | `xx A` *(điền thông số đo thực tế)* |
 | Dòng hoạt động bình thường | Xem theo trạng thái đo / cảm biến *(điền thông số thực tế)* |
 | Chuẩn giao tiếp | RS485 — Modbus RTU (8N1) |
