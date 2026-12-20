@@ -91,15 +91,6 @@ Slave ID khác thì đổi byte đầu và tính lại CRC.
 | 6 | `0D A4` | 3492 | 34,92 °C |
 | 7 | `12 EB` | 4843 | 48,43 %RH |
 
- Giá trị đặc biệt và lưu ý
-
-- **`0xFFFF` (uint16) hoặc `0x8000` (nhiệt độ int16)** nghĩa là cảm biến đó đọc lỗi (không có, hỏng, hoặc rút ra). Gateway phải kiểm tra mã lỗi **trước khi** quy đổi. Giá trị tự hết lỗi khi đọc lại được.
-  Ví dụ SHT4x lỗi: `01 04 10 06 1E 0D AF 27 80 01 F7 0C B7 14 B7 80 00 FF FF 66 82`
-- **Chưa có dữ liệu sau khi cấp nguồn:** mọi thanh ghi bằng `0` cho đến mẫu đo đầu tiên. SCD4x cần khoảng **5 – 10 s** mới có mẫu đầu, nên CO₂, nhiệt độ và độ ẩm SCD4x (thanh ghi 3 – 5) sẽ bằng `0` trong thời gian này. **Đây không phải lỗi**, Gateway nên bỏ qua hoặc đợi sau khi mạch bật khoảng 10 s.
-- **Lux tối đa 6553,4** (raw bị chặn ở 65534 để không trùng mã lỗi `0xFFFF`).
-- **Tần suất cập nhật:** BH1750 và BMP280 mỗi 500 ms, SHT4x khoảng 1 s, SCD4x có mẫu mới khoảng mỗi 5 s. Gateway nên đọc **không nhanh hơn 1 s một lần**.
-- **Cảm biến chỉ được khởi tạo một lần lúc cấp nguồn.** Nếu cảm biến chưa cắm, mất nguồn hoặc hỏng lúc bật mạch rồi cắm lại sau đó, BH1750, BMP280 và SCD4x có thể **không đo lại được cho đến khi reset hoặc cấp nguồn lại cho mạch** (SHT4x thì tự hồi phục). Hãy cắm đủ cảm biến trước khi bật nguồn.
-
 ## Code mẫu đọc bằng ESP32
 
 Xem chương trình mẫu tại:  [ExampleCodeForESP32](ExampleCodeForESP32).
@@ -114,3 +105,8 @@ Lưu ý: Đầu và cuối bus phải có trở 120Ω
 - Chỉ dùng địa chỉ `0xF8` hoặc lệnh đổi Slave ID khi **chỉ có 1 board** trên bus để tránh xung đột địa chỉ.
 - Sau khi đổi Slave ID (ghi Flash), chờ mạch ổn định rồi đọc lại để xác nhận trước khi gắn vào hệ thống nhiều node.
 - Ưu tiên đối chiếu **Nhiệt độ & Độ ẩm của SHT4x**, **Áp suất của BMP280**, **CO₂ của SCD4x** và **Lux của BH1750** khi đánh giá nhanh môi trường.
+- **Chưa có dữ liệu sau khi cấp nguồn:** mọi thanh ghi bằng `0` cho đến mẫu đo đầu tiên. SCD4x cần khoảng **5 – 10 s** mới có mẫu đầu, nên CO₂, nhiệt độ và độ ẩm SCD4x (thanh ghi 3 – 5) sẽ bằng `0` trong thời gian này. **Đây không phải lỗi**, Gateway nên bỏ qua hoặc đợi sau khi mạch bật khoảng 10 s.
+- **Lux tối đa 6553,4** (raw bị chặn ở 65534 để không trùng mã lỗi `0xFFFF`).
+- **Tần suất cập nhật:** BH1750 và BMP280 mỗi 500 ms, SHT4x khoảng 1 s, SCD4x có mẫu mới khoảng mỗi 5 s. Gateway nên đọc **không nhanh hơn 1 s một lần**.
+- **Cảm biến chỉ được khởi tạo một lần lúc cấp nguồn.** Nếu cảm biến chưa cắm, mất nguồn hoặc hỏng lúc bật mạch rồi cắm lại sau đó, BH1750, BMP280 và SCD4x có thể **không đo lại được cho đến khi reset hoặc cấp nguồn lại cho mạch** (SHT4x thì tự hồi phục). Hãy cắm đủ cảm biến trước khi bật nguồn.
+
