@@ -27,7 +27,7 @@
 
 ## Tool cấu hình & kiểm tra nhanh (`.exe`)
 
-Tiện ích đóng gói dạng file `.exe` dùng để xem nhanh thông số cảm biến, kiểm tra trạng thái online/offline trên bus, xem và đổi **Slave ID** nhanh (hỗ trợ cả địa chỉ dò `0xF8` khi bus chỉ có 1 mạch).
+Tiện ích đóng gói dạng file `.exe` dùng để xem nhanh thông số cảm biến, kiểm tra trạng thái online/offline trên bus, xem và đổi **Slave ID** nhanh, dò địa chỉ cảm biến.
 
 - Xem & tải tool tại: [Tools](Tools) 
 ## Đọc cảm biến bằng Gateway & giải thích mã hex
