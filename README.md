@@ -98,7 +98,18 @@ Xem chương trình mẫu tại:  [ExampleCodeForESP32](ExampleCodeForESP32).
 ## Đấu nối kiểu daisy-chain
 
 ![Sơ đồ đấu nối Daisy-Chain RS485](docs/daisy-chain-wiring.png)
-Lưu ý: Đầu và cuối bus phải có trở 120Ω
+Lưu ý: Đầu và cuối bus phải có trở 120Ω.
+<table align="center">
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/120R_jum.png" alt="Jumper điện trở đầu cuối 120R" width="600">
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><b>Có trở 120Ω</b></td>
+    <td align="center"><b>Không có trở 120Ω</b></td>
+  </tr>
+</table>
 
 ## Một số lưu ý
 
