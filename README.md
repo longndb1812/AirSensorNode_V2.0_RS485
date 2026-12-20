@@ -42,7 +42,7 @@ Gateway / Master gửi khung **Modbus RTU** (kèm 2 byte CRC16 ở cuối frame)
 
 ## Code mẫu đọc bằng ESP32
 
-Xem chương trình mẫu tại: [ExampleCodeForESP32/ASN_V2.ino](ExampleCodeForESP32/ASN_V2.ino) (thư mục [ExampleCodeForESP32](ExampleCodeForESP32)).
+Xem chương trình mẫu tại:  [ExampleCodeForESP32](ExampleCodeForESP32).
 
 ## Đấu nối kiểu daisy-chain
 
