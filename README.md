@@ -55,7 +55,8 @@ Thanh ghi dữ liệu (đọc bằng `0x04`)
 | 7 | Độ ẩm | SHT4x | uint16 | raw ÷ 100 | %RH | `0xFFFF` |
 
 **Nên lấy giá trị nào:** ánh sáng từ BH1750, áp suất từ BMP280, CO₂ từ SCD4x, **nhiệt độ và độ ẩm từ SHT4x** (thanh ghi 6, 7). Nhiệt độ BMP280 và SCD4x chỉ dùng khi board không hàn SHT4x và không cần giá trị nhiệt độ độ ẩm chuẩn xác cao.
-### 2. Đọc dữ liệu
+
+Đọc dữ liệu
 
 Request: `ID | 04 | địa chỉ bắt đầu (2 byte) | số thanh ghi (2 byte) | CRC`
 
@@ -98,41 +99,6 @@ Slave ID khác thì đổi byte đầu và tính lại CRC.
 - **Lux tối đa 6553,4** (raw bị chặn ở 65534 để không trùng mã lỗi `0xFFFF`).
 - **Tần suất cập nhật:** BH1750 và BMP280 mỗi 500 ms, SHT4x khoảng 1 s, SCD4x có mẫu mới khoảng mỗi 5 s. Gateway nên đọc **không nhanh hơn 1 s một lần**.
 - **Cảm biến chỉ được khởi tạo một lần lúc cấp nguồn.** Nếu cảm biến chưa cắm, mất nguồn hoặc hỏng lúc bật mạch rồi cắm lại sau đó, BH1750, BMP280 và SCD4x có thể **không đo lại được cho đến khi reset hoặc cấp nguồn lại cho mạch** (SHT4x thì tự hồi phục). Hãy cắm đủ cảm biến trước khi bật nguồn.
-
-Đọc và đổi Slave ID
-
-Địa chỉ **`0xF8`** dùng để dò ID khi không biết ID hiện tại, mạch luôn trả lời lệnh `0x03` và `0x06` gửi tới `0xF8`. **Chỉ dùng khi trên bus có đúng 1 mạch**, vì nhiều mạch sẽ trả lời cùng lúc.
-
-**Đọc ID** (`0x03`, địa chỉ thanh ghi 0, số lượng 1):
-
-| Tình huống | Mã gửi | Phản hồi |
-|---|---|---|
-| Chưa biết ID | `F8 03 00 00 00 01 90 63` | `01 03 02 00 01 79 84` |
-| ID đang là 1 | `01 03 00 00 00 01 84 0A` | `01 03 02 00 01 79 84` |
-
-Byte thứ 5 của phản hồi là Slave ID.
-
-**Đổi ID** (`0x06`, địa chỉ thanh ghi 0, giá trị = ID mới), ví dụ dùng `F8`:
-
-| ID mới | Mã gửi |
-|---|---|
-| 1 | `F8 06 00 00 00 01 5C 63` |
-| 2 | `F8 06 00 00 00 02 1C 62` |
-| 3 | `F8 06 00 00 00 03 DD A2` |
-| 4 | `F8 06 00 00 00 04 9C 60` |
-| 5 | `F8 06 00 00 00 05 5D A0` |
-
-Đổi từ ID 1 sang 2 (không dùng `F8`): `01 06 00 00 00 02 08 0B`.
-
-- Thành công: mạch trả lại **đúng khung vừa nhận**, rồi dùng ID mới ngay và lưu vào Flash (mất điện không mất).
-- Lỗi: mạch trả khung 5 byte `ID | 0x80 + mã chức năng | mã lỗi | CRC`.
-
-| Mã lỗi | Nguyên nhân | Ví dụ |
-|---|---|---|
-| `02` | Sai địa chỉ thanh ghi (hoặc số lượng khác 1 khi đọc ID) | `01 83 02 C0 F1` |
-| `03` | ID mới ngoài khoảng 1 – 247 | `01 86 03 02 61` |
-| `04` | Ghi Flash thất bại | |
-
 
 ## Code mẫu đọc bằng ESP32
 
