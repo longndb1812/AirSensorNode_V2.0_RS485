@@ -16,7 +16,7 @@
 | Hạng mục | Giá trị / Cấu hình |
 | :--- | :--- |
 | Điện áp cấp | `6–26 VDC` |
-| Dòng đỉnh (peak) |  *(điền thông số đo thực tế)* |
+| Dòng đỉnh (peak) |  |
 | Dòng hoạt động bình thường | |
 | Chuẩn giao tiếp | RS485 — Modbus RTU (8N1) |
 | Baudrate mặc định | `9600 bps`  |
