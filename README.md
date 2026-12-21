@@ -21,7 +21,7 @@
 | Chuẩn giao tiếp | RS485 — Modbus RTU (8N1) |
 | Baudrate mặc định | `9600 bps`  |
 | Slave ID mặc định | `1` |
-| Cảm biến & thanh ghi | BH1750-Lux, BMP280-Áp suất, Nhiệt độ, SCD4x-CO₂, Nhiệt độ, Độ ẩm, SHT4x- Nhiệt độ, Độ ẩm |
+| Cảm biến & thanh ghi | BH1750-Lux; BMP280-Áp suất, Nhiệt độ; SCD4x-CO₂, Nhiệt độ, Độ ẩm; SHT4x- Nhiệt độ, Độ ẩm |
 
 > Có thể xem giá trị cảm biến, kiểm tra và đổi **Slave ID** nhanh bằng tool ở mục bên dưới.
 
