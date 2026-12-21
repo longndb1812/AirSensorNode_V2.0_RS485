@@ -21,7 +21,7 @@
 | Chuẩn giao tiếp | RS485 — Modbus RTU (8N1) |
 | Baudrate mặc định | `9600 bps`  |
 | Slave ID mặc định | `1` |
-| Cảm biến & thanh ghi | BH1750 (Lux), BMP280 (Áp suất, Nhiệt độ), SCD4x (CO₂, Nhiệt độ, Độ ẩm), SHT4x (Nhiệt độ, Độ ẩm) |
+| Cảm biến & thanh ghi | BH1750-Lux, BMP280-Áp suất, Nhiệt độ, SCD4x-CO₂, Nhiệt độ, Độ ẩm, SHT4x- Nhiệt độ, Độ ẩm |
 
 > Có thể xem giá trị cảm biến, kiểm tra và đổi **Slave ID** nhanh bằng tool ở mục bên dưới.
 
@@ -117,7 +117,7 @@ Lưu ý: Đầu và cuối bus phải có trở 120Ω.
 - Chỉ dùng địa chỉ `0xF8` hoặc lệnh đổi Slave ID khi **chỉ có 1 board** trên bus để tránh xung đột địa chỉ.
 - Sau khi đổi Slave ID (ghi Flash), chờ mạch ổn định rồi đọc lại để xác nhận trước khi gắn vào hệ thống nhiều node.
 - Ưu tiên đối chiếu **Nhiệt độ & Độ ẩm của SHT4x**, **Áp suất của BMP280**, **CO₂ của SCD4x** và **Lux của BH1750** khi đánh giá nhanh môi trường.
-- **Chưa có dữ liệu sau khi cấp nguồn:** mọi thanh ghi bằng `0` cho đến mẫu đo đầu tiên. SCD4x cần khoảng **5 – 10 s** mới có mẫu đầu, nên CO₂, nhiệt độ và độ ẩm SCD4x (thanh ghi 3 – 5) sẽ bằng `0` trong thời gian này. **Đây không phải lỗi**, Gateway nên bỏ qua hoặc đợi sau khi mạch bật khoảng 10 s.
+- **Chưa có dữ liệu sau khi cấp nguồn:** mọi thanh ghi bằng `0` cho đến mẫu đo đầu tiên. SCD4x cần khoảng **5 – 10 s** mới có mẫu đầu, nên CO₂, nhiệt độ và độ ẩm SCD4x (thanh ghi 3 – 5) sẽ bằng `0` trong thời gian này. **Đây không phải lỗi, mà là tính lăng**, Gateway nên bỏ qua hoặc đợi sau khi mạch bật khoảng 10 s.
 - **Lux tối đa 6553,4** (raw bị chặn ở 65534 để không trùng mã lỗi `0xFFFF`).
 - **Tần suất cập nhật:** BH1750 và BMP280 mỗi 500 ms, SHT4x khoảng 1 s, SCD4x có mẫu mới khoảng mỗi 5 s. Gateway nên đọc **không nhanh hơn 1 s một lần**.
 - **Cảm biến chỉ được khởi tạo một lần lúc cấp nguồn.** Nếu cảm biến chưa cắm, mất nguồn hoặc hỏng lúc bật mạch rồi cắm lại sau đó, BH1750, BMP280 và SCD4x có thể **không đo lại được cho đến khi reset hoặc cấp nguồn lại cho mạch** (SHT4x thì tự hồi phục). Hãy cắm đủ cảm biến trước khi bật nguồn.
